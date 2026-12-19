@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<title>AUTO SCAN | فحص أعطال السيارات</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2d;--panel2:#172438;--line:#26364d;--text:#edf4fb;--muted:#9aabc0;--green:#20c997;--cyan:#46c7e8;--red:#ff6b72;--yellow:#ffc857;--shadow:0 18px 45px #0004}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% -10%,#17344a 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0b1220eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:.5px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--green),#087d80);display:grid;place-items:center;color:#061a1b;font-size:23px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:10px;font-size:14px}nav a:hover{color:var(--text);background:var(--panel2)}
+.hero{padding:58px 0 35px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.eyebrow{color:var(--green);font-weight:800;font-size:13px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.15;margin:12px 0}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);max-width:620px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;background:var(--green);color:#06231d}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.hero-art{min-height:250px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#17334a,#101b2b);box-shadow:var(--shadow);display:grid;place-items:center;position:relative;overflow:hidden}.car{font-size:100px;filter:drop-shadow(0 15px 12px #0007)}.scan-ring{position:absolute;width:210px;height:210px;border:1px solid #20c99755;border-radius:50%;animation:pulse 3s infinite}.scan-ring:before,.scan-ring:after{content:"";position:absolute;inset:20px;border:1px dashed #46c7e866;border-radius:50%}.scan-ring:after{inset:45px}@keyframes pulse{50%{transform:scale(1.08);opacity:.5}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:10px 0 34px}.stat,.card{background:linear-gradient(160deg,var(--panel),#101a29);border:1px solid var(--line);border-radius:17px}.stat{padding:15px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:13px}
+section{padding:25px 0 34px;scroll-margin-top:85px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.card{padding:20px}.card h3{margin:0 0 12px;font-size:18px}.muted{color:var(--muted)}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:13px;color:var(--muted)}input,select{width:100%;background:#0b1422;border:1px solid #30435b;border-radius:10px;padding:12px;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--green)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{margin-top:14px;padding:14px;border-radius:12px;background:#0b1624;border:1px solid var(--line)}.result.good{border-color:#20c99766}.result.warn{border-color:#ffc85788}.result.bad{border-color:#ff6b7288}.code{font-weight:900;color:var(--cyan);font-size:20px;direction:ltr;display:inline-block}.pill{display:inline-block;padding:3px 9px;border-radius:30px;background:#20384a;color:#9de9f8;font-size:12px;margin-inline-start:8px}
+.list{display:grid;gap:9px}.history-item,.code-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px;border-radius:10px;background:#0b1624;border:1px solid var(--line)}.history-item small,.code-item small{display:block;color:var(--muted)}.linkbtn{border:0;background:transparent;color:var(--green);font-weight:800}
+.live-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.live{padding:15px;background:#0b1624;border:1px solid var(--line);border-radius:13px}.live span{display:block;color:var(--muted);font-size:12px}.live b{font-size:22px;direction:ltr;display:inline-block}
+.notice{border:1px solid #ffc85766;background:#3a2c102e;color:#f4d99c;padding:13px 15px;border-radius:12px;font-size:13px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.empty{color:var(--muted);text-align:center;padding:18px}.hidden{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-art{min-height:190px}.car{font-size:78px}.grid{grid-template-columns:1fr}.live-grid{grid-template-columns:1fr 1fr}nav{gap:0}nav a{padding:8px;font-size:12px}.brand{font-size:17px}.stats{gap:8px}.stat{padding:11px}.stat b{font-size:18px}}
+@media(max-width:390px){nav a{font-size:11px;padding:6px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><div class="logo">⌁</div><span>AUTO SCAN</span></div>
+ <nav><a href="#scanner">فحص الأعطال</a><a href="#codes">دليل الأكواد</a><a href="#live">بيانات المحرك</a><a href="#history">السجل</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div><div class="eyebrow">مساعدك لفهم أعطال السيارة</div><h1>افهم عطل سيارتك<br><span>بكل وضوح</span></h1>
+ <p>ابحث عن رموز أعطال OBD-II، اقرأ شرحها باللغة العربية، واحتفظ بسجل للفحوصات. واجهة عربية سهلة للموبايل والكمبيوتر.</p>
+ <div class="actions"><a class="btn" href="#scanner" style="text-decoration:none">ابدأ الآن</a><a class="btn secondary" href="#codes" style="text-decoration:none">تصفح الأكواد</a></div></div>
+ <div class="hero-art"><div class="scan-ring"></div><div class="car">🚘</div></div>
+</section>
+<div class="stats">
+ <div class="stat"><b id="codesCount">—</b><span>رمز عطل ضمن الدليل</span></div>
+ <div class="stat"><b>OBD-II</b><span>معيار رموز الأعطال</span></div>
+ <div class="stat"><b id="historyCount">0</b><span>فحوصات محفوظة بهذا الجهاز</span></div>
+</div>
+
+<section id="scanner">
+ <div class="section-head"><div><h2>فحص / البحث عن عطل</h2><p>أدخل رمز العطل الظاهر بجهاز الفحص لمعرفة معناه.</p></div></div>
+ <div class="grid">
+  <div class="card"><h3>🔎 البحث عن رمز</h3>
+   <div class="field"><label for="codeInput">رمز العطل</label><input id="codeInput" dir="ltr" placeholder="مثال: P0301" maxlength="5" autocapitalize="characters"></div>
+   <button class="btn" id="searchBtn" style="width:100%">ابحث عن الرمز</button>
+   <div id="searchResult" aria-live="polite"></div>
+  </div>
+  <div class="card"><h3>🚗 معلومات السيارة</h3>
+   <div class="row"><div class="field"><label for="make">الشركة</label><input id="make" placeholder="مثال: Toyota"></div><div class="field"><label for="model">الموديل</label><input id="model" placeholder="مثال: Corolla"></div></div>
+   <div class="field"><label for="year">سنة الصنع (اختياري)</label><input id="year" inputmode="numeric" placeholder="2020" maxlength="4"></div>
+   <button class="btn secondary" id="demoBtn" style="width:100%">عرض فحص توضيحي</button>
+   <div id="demoResult" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="notice">الفحص التوضيحي لا يتصل بالسيارة ولا يقرأ أعطالها. قراءة بيانات السيارة الحقيقية تحتاج جهاز OBD2 متوافق واتصالاً مدعوماً؛ هذا الإصدار لا ينفّذ اتصالاً حقيقياً بعد.</div>
+</section>
+
+<section id="codes">
+ <div class="section-head"><div><h2>دليل رموز الأعطال</h2><p>مجموعة من الرموز العامة الشائعة. قد تختلف الأسباب حسب السيارة والمحرك.</p></div></div>
+ <div class="card"><div class="field"><label for="filterInput">فلترة الأكواد أو البحث بالوصف</label><input id="filterInput" placeholder="اكتب P0420 أو حساس الأوكسجين..."></div><div id="codeList" class="list"></div></div>
+</section>
+
+<section id="live">
+ <div class="section-head"><div><h2>بيانات المحرك</h2><p>قيم توضيحية فقط وليست قراءات من سيارة حقيقية.</p></div><button class="btn secondary" id="refreshLive">تحديث العرض</button></div>
+ <div class="live-grid">
+  <div class="live"><span>سرعة المحرك RPM</span><b id="rpm">850</b></div>
+  <div class="live"><span>حرارة سائل التبريد</span><b id="temp">88°C</b></div>
+  <div class="live"><span>سرعة المركبة</span><b id="speed">0 km/h</b></div>
+  <div class="live"><span>جهد البطارية</span><b id="volt">12.6 V</b></div>
+ </div>
+ <div class="notice">لا تعتمد على هذه الأرقام لاتخاذ قرار صيانة؛ هي بيانات افتراضية لتوضيح شكل لوحة المعلومات.</div>
+</section>
+
+<section id="history">
+ <div class="section-head"><div><h2>سجل عمليات البحث</h2><p>يُحفظ سجل الرموز على هذا المتصفح فقط.</p></div><button class="btn secondary" id="clearHistory">مسح السجل</button></div>
+ <div class="card"><div id="historyList" class="list"><div class="empty">ماكو عمليات بحث محفوظة بعد.</div></div></div>
+</section>
+</main>
+<footer><div class="wrap footer-row"><span>© 2026 AUTO SCAN</span><span>معلومات مساعدة وليست بديلاً عن فحص فني مختص.</span></div></footer>
+<script>
+const faults={
+P0100:["خلل في دائرة حساس تدفق الهواء (MAF)","قد يكون السبب في الحساس أو الأسلاك أو التوصيلات أو تسرب هواء. يلزم فحص الدائرة وقراءات الحساس قبل تبديل أي قطعة.","متوسط"],
+P0101:["مدى/أداء حساس تدفق الهواء (MAF) غير طبيعي","افحص فلتر الهواء ومجرى السحب والتوصيلات، ثم قارن قراءة الحساس بمواصفات السيارة.","متوسط"],
+P0115:["خلل في دائرة حساس حرارة سائل التبريد","قد يرتبط بالحساس أو الأسلاك أو القابس أو مستوى سائل التبريد. افحص النظام حسب دليل السيارة.","متوسط"],
+P0118:["إشارة مرتفعة في دائرة حساس حرارة سائل التبريد","قد توجد مشكلة في الحساس أو التوصيلات. لا تفتح غطاء نظام التبريد والمحرك حار.","متوسط"],
+P0128:["حرارة المحرك أقل من الحرارة المنظمة المتوقعة","قد يرتبط بمنظم الحرارة أو حساس الحرارة أو ظروف التشغيل. يحتاج مقارنة ببيانات السيارة.","متوسط"],
+P0130:["خلل في دائرة حساس الأوكسجين (Bank 1 Sensor 1)","افحص الأسلاك والتوصيلات والعادم والحساس؛ لا تستبدله اعتماداً على الرمز وحده.","متوسط"],
+P0135:["خلل في دائرة سخان حساس الأوكسجين","قد تكون المشكلة في السخان أو الفيوز أو الأسلاك أو الحساس.","متوسط"],
+P0171:["خليط الوقود والهواء فقير - Bank 1","من الاحتمالات تسرب هواء أو خلل قياس الهواء أو ضغط الوقود. يلزم فحص إضافي لتحديد السبب.","متوسط"],
+P0172:["خليط الوقود والهواء غني - Bank 1","قد يرتبط بقياس الهواء أو ضغط الوقود أو الحاقنات أو حساس الأوكسجين.","متوسط"],
+P0201:["خلل في دائرة حاقن الوقود للأسطوانة 1","افحص قابس الحاقن والأسلاك والدائرة وفق دليل الصيانة.","متوسط"],
+P0300:["اختلال احتراق عشوائي أو متعدد الأسطوانات","قد ينتج عن شمعات الإشعال أو ملفات الإشعال أو الوقود أو تسرب الهواء أو أسباب أخرى. يحتاج تشخيصاً منظماً.","مرتفع"],
+P0301:["اختلال احتراق في الأسطوانة رقم 1","قد يرتبط بمنظومة الإشعال أو الوقود أو الضغط داخل الأسطوانة. الرمز وحده لا يحدد القطعة التالفة.","مرتفع"],
+P0302:["اختلال احتراق في الأسطوانة رقم 2","قد يرتبط بمنظومة الإشعال أو الوقود أو الضغط داخل الأسطوانة. يلزم فحص فني.","مرتفع"],
+P0303:["اختلال احتراق في الأسطوانة رقم 3","قد يرتبط بمنظومة الإشعال أو الوقود أو الضغط داخل الأسطوانة. يلزم فحص فني.","مرتفع"],
+P0304:["اختلال احتراق في الأسطوانة رقم 4","قد يرتبط بمنظومة الإشعال أو الوقود أو الضغط داخل الأسطوانة. يلزم فحص فني.","مرتفع"],
+P0325:["خلل في دائرة حساس الطرق (Knock Sensor)","افحص الحساس والأسلاك والتوصيلات ومواصفات الشركة.","متوسط"],
+P0335:["خلل في دائرة حساس موضع عمود المرفق","قد يؤدي إلى صعوبة تشغيل أو توقف المحرك. افحص الحساس ودائرته حسب الدليل.","مرتفع"],
+P0340:["خلل في دائرة حساس عمود الكامات","افحص الحساس والأسلاك والتوقيت الميكانيكي عند الحاجة.","مرتفع"],
+P0401:["تدفق نظام EGR أقل من المطلوب","قد يرتبط بانسداد الممرات أو صمام EGR أو التحكم به.","متوسط"],
+P0420:["كفاءة نظام المحول الحفاز أقل من الحد - Bank 1","قد يرتبط بالمحول الحفاز أو تسرب العادم أو حساسات الأوكسجين أو أعطال أخرى. لا تستبدل المحول قبل التشخيص.","متوسط"],
+P0442:["اكتُشف تسرب صغير في نظام تبخر الوقود","افحص غطاء خزان الوقود والخراطيم والوصلات، وقد يحتاج النظام اختبار تسرب.","منخفض"],
+P0455:["اكتُشف تسرب كبير في نظام تبخر الوقود","افحص غطاء الخزان والخراطيم وصمام النظام؛ يلزم اختبار لتحديد مكان التسرب.","متوسط"],
+P0500:["خلل في إشارة حساس سرعة المركبة","قد يرتبط بالحساس أو الأسلاك أو نظام ABS حسب تصميم السيارة.","متوسط"],
+P0505:["خلل في نظام التحكم بسرعة الخمول","قد يرتبط بصمام/نظام التحكم بالخمول أو تسرب هواء أو اتساخ مجرى الهواء.","متوسط"],
+P0700:["طلب نظام ناقل الحركة إضاءة لمبة الأعطال","هذا الرمز عام ويحتاج قراءة رموز وحدة ناقل الحركة بجهاز يدعمها.","مرتفع"],
+P0705:["خلل في دائرة حساس نطاق ناقل الحركة","قد يرتبط بحساس وضع الناقل أو الأسلاك أو الضبط.","مرتفع"],
+P0715:["خلل في دائرة حساس سرعة دخل ناقل الحركة","يحتاج فحصاً متخصصاً لناقل الحركة وبيانات وحدته.","مرتفع"],
+P0730:["نسبة تعشيق غير صحيحة في ناقل الحركة","قد تكون له أسباب متعددة داخل نظام الناقل؛ أوقف القيادة إذا ظهرت أعراض خطرة واطلب فحصاً مختصاً.","مرتفع"],
+P1000:["اختبارات الجاهزية الذاتية لم تكتمل","قد يظهر بعد فصل البطارية أو مسح الرموز، وتحتاج السيارة إكمال شروط القيادة الخاصة باختباراتها.","منخفض"]
+};
+const $=id=>document.getElementById(id);
+$("codesCount").textContent=Object.keys(faults).length;
+function showFault(code){
+ const f=faults[code]; if(!f){$("searchResult").innerHTML='<div class="result warn">ما لكيت الرمز ضمن الدليل الحالي. تأكد من كتابته أو راجع دليل الشركة.</div>';return}
+ $("searchResult").innerHTML=`<div class="result ${f[2]==="مرتفع"?"bad":f[2]==="منخفض"?"good":"warn"}"><div><span class="code">${code}</span><span class="pill">أهمية الفحص: ${f[2]}</span></div><h3>${f[0]}</h3><p>${f[1]}</p><small class="muted">ملاحظة: هذا شرح عام؛ الرمز لا يثبت وحده تلف قطعة محددة.</small></div>`;
+ saveHistory(code);
+}
+$("searchBtn").addEventListener("click",()=>{let c=$("codeInput").value.trim().toUpperCase();if(!/^[PBCU][0-9A-F]{4}$/.test(c)){$("searchResult").innerHTML='<div class="result warn">اكتب رمزاً صحيحاً من 5 خانات، مثل P0301.</div>';return}showFault(c)});
+$("codeInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("searchBtn").click()});
+function renderCodes(filter=""){let entries=Object.entries(faults).filter(([c,f])=>(c+" "+f[0]).toLowerCase().includes(filter.toLowerCase()));$("codeList").innerHTML=entries.length?entries.map(([c,f])=>`<div class="code-item"><div><b class="code">${c}</b><small>${f[0]}</small></div><button class="linkbtn" data-code="${c}">التفاصيل</button></div>`).join(""):'<div class="empty">ماكو نتائج مطابقة.</div>'}
+$("codeList").addEventListener("click",e=>{let b=e.target.closest("[data-code]");if(b){$("codeInput").value=b.dataset.code;showFault(b.dataset.code);$("scanner").scrollIntoView()}});
+$("filterInput").addEventListener("input",e=>renderCodes(e.target.value));
+function getHistory(){try{return JSON.parse(localStorage.getItem("autoscan_history")||"[]")}catch(e){return []}}
+function saveHistory(code){let h=getHistory();h.unshift({code,time:new Date().toLocaleString("ar-IQ")});h=h.slice(0,25);localStorage.setItem("autoscan_history",JSON.stringify(h));renderHistory()}
+function renderHistory(){let h=getHistory();$("historyCount").textContent=h.length;$("historyList").innerHTML=h.length?h.map(x=>`<div class="history-item"><div><b class="code">${x.code}</b><small>${x.time}</small></div><button class="linkbtn" data-history="${x.code}">عرض</button></div>`).join(""):'<div class="empty">ماكو عمليات بحث محفوظة بعد.</div>'}
+$("historyList").addEventListener("click",e=>{let b=e.target.closest("[data-history]");if(b){$("codeInput").value=b.dataset.history;showFault(b.dataset.history);$("scanner").scrollIntoView()}});
+$("clearHistory").addEventListener("click",()=>{if(confirm("تمسح سجل البحث من هذا المتصفح؟")){localStorage.removeItem("autoscan_history");renderHistory()}});
+$("demoBtn").addEventListener("click",()=>{let make=$("make").value.trim(),model=$("model").value.trim(),year=$("year").value.trim();$("demoResult").innerHTML=`<div class="result warn"><b>عرض توضيحي فقط</b><p>${make||"سيارة"} ${model} ${year}</p><p>ما تم الاتصال بالسيارة وما تمت قراءة أي بيانات حقيقية.</p></div>`});
+$("refreshLive").addEventListener("click",()=>{ $("rpm").textContent=800+Math.floor(Math.random()*250);$("temp").textContent=(85+Math.floor(Math.random()*8))+"°C";$("speed").textContent=Math.floor(Math.random()*4)+" km/h";$("volt").textContent=(12.3+Math.random()*.5).toFixed(1)+" V";});
+renderCodes();renderHistory();
+</script>
+</body>
+</html>
